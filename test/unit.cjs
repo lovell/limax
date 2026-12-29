@@ -169,3 +169,8 @@ ava('Set custom via options', function (t) {
     limax('中文.pdf', { custom: { '.': 'dot' } }) === 'zhong1-wen2-dotpdf'
   );
 });
+
+ava('Custom apostrophes take precedence over separateApostrophes', function (t) {
+  t.is(limax("wendy's", { custom: ["'"] }), "wendy's");
+  t.is(limax('l’été', { custom: { '’': 'x' }, separateApostrophes: true }), 'lxete');
+});
